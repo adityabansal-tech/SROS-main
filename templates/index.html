@@ -1076,11 +1076,11 @@ function renderRoutes(routes) {
 // ══════════════════════════════════════════════════════════════════
 const map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([20.5937, 78.9629], 5);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '© OpenStreetMap © CartoDB',
-  subdomains: 'abcd',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors',
   maxZoom: 19,
 }).addTo(map);
+map.getPane('tilePane').style.filter = 'invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9)';
 
 let routeLayers     = {};
 let markerLayers    = [];
